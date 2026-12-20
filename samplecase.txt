@@ -1,0 +1,10 @@
+CASE 001 - FICTIONAL DEMONSTRATION
+
+Incident Summary:
+A fictional delivery vehicle was reported near Building A.
+
+Recorded Events:
+The vehicle was logged in the visitor register.
+A security report mentioned a temporary power interruption.
+
+This document is synthetic data created for testing.

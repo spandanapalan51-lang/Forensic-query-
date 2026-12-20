@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ForensicQuery | AI Evidence Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i data-lucide="shield-check"></i>
+            <span>Forensic<span class="blue">Query</span></span>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav>
+
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a href="#" class="nav-link" data-page="chat">
+                <i data-lucide="message-square"></i>
+                AI Assistant
+            </a>
+
+            <a href="#" class="nav-link" data-page="documents">
+                <i data-lucide="folder-open"></i>
+                Documents
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="secure-card">
+                <i data-lucide="lock"></i>
+                <h4>Secure Workspace</h4>
+                <p>Fictional demonstration data only.</p>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb">Workspace / Overview</p>
+                <h2>Investigation Dashboard</h2>
+            </div>
+
+            <div class="profile">
+                <i data-lucide="bell"></i>
+                <div class="avatar">FQ</div>
+            </div>
+
+        </header>
+
+
+        <!-- ================================= -->
+        <!-- DASHBOARD PAGE -->
+        <!-- ================================= -->
+
+        <section id="dashboard" class="page active">
+
+            <div class="welcome">
+                <h1>Welcome to ForensicQuery</h1>
+
+                <p>
+                    Search, analyze and discover insights across case documents.
+                </p>
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <i data-lucide="files"></i>
+                    <p>Total Documents</p>
+                    <h2 id="total-documents">0</h2>
+                    <span>Uploaded documents</span>
+                </div>
+
+                <div class="stat-card">
+                    <i data-lucide="database"></i>
+                    <p>Indexed Documents</p>
+                    <h2 id="indexed-documents">0</h2>
+                    <span>Backend processing status</span>
+                </div>
+
+                <div class="stat-card">
+                    <i data-lucide="message-circle"></i>
+                    <p>Queries Processed</p>
+                    <h2 id="queries-processed">0</h2>
+                    <span>Current session</span>
+                </div>
+
+            </div>
+
+
+            <!-- DASHBOARD CONTENT -->
+
+            <div class="content-grid">
+
+                <!-- AI ASSISTANT -->
+
+                <div class="panel assistant-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h3>AI Evidence Assistant</h3>
+                            <p>Ask questions about your case files.</p>
+                        </div>
+
+                        <i data-lucide="sparkles"></i>
+
+                    </div>
+
+                    <div class="question-box">
+                        <p>Try asking:</p>
+                        <h4>What events were recorded in Case 001?</h4>
+                    </div>
+
+                    <button
+                        class="primary-btn"
+                        type="button"
+                        data-page="chat"
+                    >
+                        <i data-lucide="message-square"></i>
+                        Start Conversation
+                    </button>
+
+                </div>
+
+
+                <!-- RECENT DOCUMENTS -->
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h3>Recent Documents</h3>
+                            <p>Recently added case files.</p>
+                        </div>
+
+                        <i data-lucide="file-text"></i>
+
+                    </div>
+
+                    <div id="recent-documents">
+
+                        <p class="empty-state">
+                            No documents uploaded yet.
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="secondary-btn"
+                        type="button"
+                        data-page="documents"
+                    >
+                        View All Documents
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================= -->
+        <!-- CHAT PAGE -->
+        <!-- ================================= -->
+
+        <section id="chat" class="page">
+
+            <div class="panel chat-panel">
+
+                <h2>AI Evidence Assistant</h2>
+
+                <p>
+                    Ask questions across your fictional case documents.
+                </p>
+
+
+                <!-- CHAT MESSAGES -->
+
+                <div id="chat-messages" class="chat-messages">
+
+                    <div class="bot-message">
+                        Hello! I am ForensicQuery.
+                        Ask me a question about the uploaded demo case documents.
+                    </div>
+
+                </div>
+
+
+                <!-- EVIDENCE CITATIONS -->
+
+                <div id="evidence-container"></div>
+
+
+                <!-- CHAT INPUT -->
+
+                <form id="chat-form" class="chat-input">
+
+                    <input
+                        type="text"
+                        id="question-input"
+                        placeholder="Ask a question..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                        aria-label="Send message"
+                    >
+                        <i data-lucide="send"></i>
+                    </button>
+
+                </form>
+
+
+                <p class="demo-note">
+                    Simulation environment · Answers require backend integration.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================= -->
+        <!-- DOCUMENTS PAGE -->
+        <!-- ================================= -->
+
+        <section id="documents" class="page">
+
+            <div class="panel">
+
+                <h2>Case Documents</h2>
+
+                <p>
+                    Upload fictional documents for analysis.
+                </p>
+
+
+                <!-- UPLOAD AREA -->
+
+                <div class="upload-area">
+
+                    <i data-lucide="cloud-upload"></i>
+
+                    <h3>Upload Case Documents</h3>
+
+                    <p>Select PDF, DOCX or TXT files.</p>
+
+
+                    <!-- HIDDEN FILE INPUT -->
+
+                    <input
+                        type="file"
+                        id="file-input"
+                        accept=".pdf,.docx,.txt"
+                        multiple
+                        hidden
+                    >
+
+
+                    <!-- UPLOAD BUTTON -->
+
+                    <button
+                        class="primary-btn"
+                        id="upload-btn"
+                        type="button"
+                    >
+                        Select Documents
+                    </button>
+
+
+                    <!-- UPLOAD STATUS -->
+
+                    <div id="upload-status"></div>
+
+                </div>
+
+
+                <!-- UPLOADED FILES -->
+
+                <div id="file-list"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- JAVASCRIPT FILES -->
+<!-- ================================= -->
+
+<script src="api.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
